@@ -8,10 +8,11 @@
    ```bash
    code --install-extension wolframresearch.wolfram
    ```
-2. Edit `proxy.c` → set `REAL_WOLFRAM` to your Mathematica path.
+2. Edit `skill/scripts/proxy.c` → set `realWolfram` to your Mathematica path.
 3. Compile and configure:
    ```bash
-   gcc -O2 -o .wolfram_fast/wolfram.exe proxy.c    # Windows
+   mkdir -p .wolfram_fast
+   gcc -O2 -o .wolfram_fast/wolfram.exe skill/scripts/proxy.c    # Windows
    cp .wolfram_fast/wolfram.exe .wolfram_fast/WolframKernel.exe
    ```
 4. Add to `.vscode/settings.json`:
@@ -28,8 +29,8 @@ The Wolfram kernel spends ~12 s loading `init.m` and paclets on every cold start
 
 | Path | Purpose |
 |------|---------|
-| `.wolfram_fast/proxy.c` | Cross-platform kernel proxy (Windows/macOS/Linux) |
-| `.claude/skills/wolfram-vscode-setup/SKILL.md` | Full setup guide + Claude Code skill |
+| `skill/scripts/proxy.c` | Kernel proxy source (Windows-only; see SKILL.md for cross-platform version) |
+| `skill/SKILL.md` | Full setup guide + Claude Code skill definition |
 | `.vscode/settings.json` | VS Code config example |
 
 ## Requirements
